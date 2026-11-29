@@ -526,7 +526,7 @@
         <p class="help" style="margin:0">Cambios pendientes de subir: <b>${S.queue.length}</b></p>
         ${S.queue.length && S.config ? `<button class="btn" data-act="flush">Reintentar subida</button>` : ''}
         <button class="btn" data-act="clearmarks">Borrar marcas de series y completados</button>
-        ${isDemo() ? `<button class="btn" data-act="resetdemo">Reiniciar datos demo</button>` : ''}
+        ${isDemo() && window.DEMO_DATA ? `<button class="btn" data-act="resetdemo">Reiniciar datos demo</button>` : ''}
       </div>
     `;
   }

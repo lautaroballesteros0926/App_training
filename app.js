@@ -521,13 +521,11 @@
         <button class="btn primary" type="submit">Guardar y conectar</button>
         ${S.config ? `<button class="btn danger" type="button" data-act="disconnect">Desconectar (volver a demo)</button>` : ''}
       </form>
-      <div class="section-title">Datos locales</div>
+      ${S.queue.length && S.config ? `
       <div class="card form">
-        <p class="help" style="margin:0">Cambios pendientes de subir: <b>${S.queue.length}</b></p>
-        ${S.queue.length && S.config ? `<button class="btn" data-act="flush">Reintentar subida</button>` : ''}
-        <button class="btn" data-act="clearmarks">Borrar marcas de series y completados</button>
-        ${isDemo() && window.DEMO_DATA ? `<button class="btn" data-act="resetdemo">Reiniciar datos demo</button>` : ''}
-      </div>
+        <p class="help" style="margin:0">Tienes <b>${S.queue.length}</b> dato(s) guardados en el teléfono que aún no se subieron a tu hoja.</p>
+        <button class="btn" data-act="flush">Subir ahora</button>
+      </div>` : ''}
     `;
   }
 
